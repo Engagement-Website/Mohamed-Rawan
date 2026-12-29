@@ -1,0 +1,28 @@
+SECURE ENGAGEMENT INVITATION — DEPLOYMENT NOTES
+
+Files
+- index.html: invitation markup.
+- styles.css: original visual design and styling.
+- script.js: page interactions and RSVP submit logic.
+- _headers: HTTP security headers for static hosts that support this format (including Cloudflare Pages and Netlify).
+
+Deployment
+1. Upload all four files together to the same website/root directory.
+2. Keep the existing media files beside index.html:
+   - oso.jpeg
+   - ellyla.mp3 (or ellyla-habibi-ellyla.mp3)
+   These assets were referenced by the original HTML but were not included in the uploaded source file.
+3. Serve the site over HTTPS. The _headers file is applied by supported static hosting platforms; it is not an HTML file and will not work on every host.
+4. In the Formspree dashboard, open the form/project settings:
+   - Set “Restrict to Domain” to your exact live domain (without https:// and without a path).
+   - Keep spam protection / reCAPTCHA enabled.
+   - Keep the _gotcha honeypot field in the form.
+5. After deployment, test the map, music, image, and RSVP submission. Check the browser console for any blocked resource if your host adds its own CSP.
+
+Security limits
+- This is a static front-end invitation. It contains no server-side application, admin login, database, or private API credentials.
+- The Formspree form ID/endpoint is necessarily visible in browser code. It is a public form destination, not a secret API key. Domain restriction and Formspree anti-spam protections reduce abuse, but no public form can be made impossible to spam.
+- HTML/CSS/JavaScript and images sent to a visitor’s browser can be viewed or copied. Client-side obfuscation, disabling right-click, or blocking F12 cannot prevent copying. To keep source code/assets private, they must not be shipped to browsers; that requires a server-side application. Copyright notices/watermarks can help establish ownership but do not technically prevent copying.
+- No security review can guarantee that a website is “unhackable”. The supplied changes harden this static page, but the hosting account, domain/DNS, Formspree account, and any linked media still need strong unique passwords and two-factor authentication.
+
+If your host does not support _headers, configure the equivalent HTTP response headers in that host’s dashboard/server. Do not paste the _headers syntax into index.html.
